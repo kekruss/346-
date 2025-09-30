@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мультимедиа приложение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+        h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        input[type="range"] {
+            width: 150px;
+            margin: 0 10px;
+        }
+        .media-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .media-player {
+            flex: 1;
+            min-width: 300px;
+        }
+        video, audio {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .canvas-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        canvas {
+            border: 3px solid #007bff;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        .image-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .filter-control {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        label {
+            font-weight: bold;
+            color: #495057;
+        }
+        .preview-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .preview-box {
+            text-align: center;
+        }
+        .preview-box h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .preview-image {
+            max-width: 300px;
+            max-height: 300px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .animation-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .color-picker {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .color-box {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .file-input {
+            margin: 10px 0;
+        }
+        input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #007bff;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        .status {
+            padding: 10px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>😈 Мультимедиа Приложение</h1>
+
+        <div class="section">
+            <h2>😈 Аудио и Видео Плеер</h2>
+            <div class="media-container">
+                <div class="media-player">
+                    <h3>Видео Плеер</h3>
+                    <video id="videoPlayer" controls>
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                    <div class="controls">
+                        <button onclick="playVideo()">😈 Воспроизвести</button>
+                        <button onclick="pauseVideo()">😈 Пауза</button>
+                        <button onclick="stopVideo()">😈 Стоп</button>
+                        <label>Громкость:</label>
+                        <input type="range" id="videoVolume" min="0" max="1" step="0.1" value="1" onchange="setVideoVolume(this.value)">
+                    </div>
+                </div>
+                <div class="media-player">
+                    <h3>Аудио Плеер</h3>
+                    <audio id="audioPlayer" controls>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+                        Ваш браузер не поддерживает аудио.
+                    </audio>
+                    <div class="controls">
+                        <button onclick="playAudio()">😈 Воспроизвести</button>
+                        <button onclick="pauseAudio()">😈 Пауза</button>
+                        <button onclick="stopAudio()">😈 Стоп</button>
+                        <label>Громкость:</label>
+                        <input type="range" id="audioVolume" min="0" max="1" step="0.1" value="1" onchange="setAudioVolume(this.value)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>😈 Графика и Анимация</h2>
+            <div class="canvas-container">
+                <canvas id="animationCanvas" width="800" height="400"></canvas>
+            </div>
+            <div class="animation-controls">
+                <button onclick="startAnimation()">😈 Старт Анимации</button>
+                <button onclick="stopAnimation()">😈 Стоп Анимации</button>
+                <button onclick="changeAnimation()">😈 Сменить Анимацию</button>
+                <div class="color-picker">
+                    <label>Цвет:</label>
+                    <div class="color-box" style="background-color: #ff6b6b;" onclick="setColor('#ff6b6b')"></div>
+                    <div class="color-box" style="background-color: #4ecdc4;" onclick="setColor('#4ecdc4')"></div>
+                    <div class="color-box" style="background-color: #45b7d1;" onclick="setColor('#45b7d1')"></div>
+                    <div class="color-box" style="background-color: #96ceb4;" onclick="setColor('#96ceb4')"></div>
+                    <div class="color-box" style="background-color: #ffbe76;" onclick="setColor('#ffbe76')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>😈 Работа с Изображениями</h2>
+            <div class="file-input">
+                <input type="file" id="imageUpload" accept="image/*" onchange="loadImage(this.files[0])">
+            </div>
+            <div class="image-controls">
+                <div class="filter-control">
+                    <label>Яркость: <span id="brightnessValue">100</span>%</label>
+                    <input type="range" id="brightness" min="0" max="200" value="100" oninput="applyFilters()">
+                </div>
+                <div class="filter-control">
+                    <label>Контраст: <span id="contrastValue">100</span>%</label>
+                    <input type="range" id="contrast" min="0" max="200" value="100" oninput="applyFilters()">
+                </div>
+                <div class="filter-control">
+                    <label>Насыщенность: <span id="saturationValue">100</span>%</label>
+                    <input type="range" id="saturation" min="0" max="200" value="100" oninput="applyFilters()">
+                </div>
+                <div class="filter-control">
+                    <label>Размытие: <span id="blurValue">0</span>px</label>
+                    <input type="range" id="blur" min="0" max="10" value="0" oninput="applyFilters()">
+                </div>
+                <div class="filter-control">
+                    <label>Поворот: <span id="rotateValue">0</span>°</label>
+                    <input type="range" id="rotate" min="0" max="360" value="0" oninput="applyFilters()">
+                </div>
+            </div>
+            <div class="controls">
+                <button onclick="resetFilters()">😈 Сбросить Фильтры</button>
+                <button onclick="cropImage()">😈 Обрезать</button>
+                <button onclick="resizeImage()">😈 Изменить Размер</button>
+                <button onclick="saveImage()">😈 Сохранить Изображение</button>
+            </div>
+            <div class="preview-container">
+                <div class="preview-box">
+                    <h3>Оригинал</h3>
+                    <img id="originalImage" class="preview-image" alt="Оригинальное изображение">
+                </div>
+                <div class="preview-box">
+                    <h3>Редактированное</h3>
+                    <canvas id="editedImage" class="preview-image" width="300" height="300"></canvas>
+                </div>
+            </div>
+            <div id="statusMessage" class="status"></div>
+        </div>
+    </div>
+
+    <script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const animationCanvas = document.getElementById('animationCanvas');
+        const ctx = animationCanvas.getContext('2d');
+        const originalImage = document.getElementById('originalImage');
+        const editedCanvas = document.getElementById('editedImage');
+        const editedCtx = editedCanvas.getContext('2d');
+        const statusMessage = document.getElementById('statusMessage');
+
+        let animationId = null;
+        let animationType = 1;
+        let ballX = 100;
+        let ballY = 100;
+        let ballSpeedX = 3;
+        let ballSpeedY = 3;
+        let ballRadius = 20;
+        let ballColor = '#ff6b6b';
+        let currentImage = null;
+
+        function playVideo() {
+            videoPlayer.play();
+        }
+
+        function pauseVideo() {
+            videoPlayer.pause();
+        }
+
+        function stopVideo() {
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0;
+        }
+
+        function setVideoVolume(volume) {
+            videoPlayer.volume = volume;
+        }
+
+        function playAudio() {
+            audioPlayer.play();
+        }
+
+        function pauseAudio() {
+            audioPlayer.pause();
+        }
+
+        function stopAudio() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+        }
+
+        function setAudioVolume(volume) {
+            audioPlayer.volume = volume;
+        }
+
+        function drawBall() {
+            ctx.clearRect(0, 0, animationCanvas.width, animationCanvas.height);
+            
+            ctx.fillStyle = ballColor;
+            ctx.beginPath();
+            ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            if (animationType === 1) {
+                ballX += ballSpeedX;
+                ballY += ballSpeedY;
+                
+                if (ballX + ballRadius > animationCanvas.width || ballX - ballRadius < 0) {
+                    ballSpeedX = -ballSpeedX;
+                }
+                if (ballY + ballRadius > animationCanvas.height || ballY - ballRadius < 0) {
+                    ballSpeedY = -ballSpeedY;
+                }
+            } else if (animationType === 2) {
+                ballX += ballSpeedX;
+                if (ballX + ballRadius > animationCanvas.width || ballX - ballRadius < 0) {
+                    ballSpeedX = -ballSpeedX;
+                }
+                ballY = animationCanvas.height / 2 + Math.sin(ballX * 0.05) * 100;
+            } else {
+                ballX = animationCanvas.width / 2 + Math.cos(animationId * 0.05) * 150;
+                ballY = animationCanvas.height / 2 + Math.sin(animationId * 0.05) * 100;
+            }
+        }
+
+        function animate() {
+            drawBall();
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function startAnimation() {
+            if (!animationId) {
+                animate();
+            }
+        }
+
+        function stopAnimation() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        }
+
+        function changeAnimation() {
+            animationType = animationType % 3 + 1;
+            ballX = 100;
+            ballY = 100;
+            ballSpeedX = 3;
+            ballSpeedY = 3;
+        }
+
+        function setColor(color) {
+            ballColor = color;
+        }
+
+        function loadImage(file) {
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                originalImage.src = e.target.result;
+                currentImage = new Image();
+                currentImage.onload = function() {
+                    editedCanvas.width = currentImage.width;
+                    editedCanvas.height = currentImage.height;
+                    applyFilters();
+                    statusMessage.textContent = '😈 Изображение загружено успешно';
+                };
+                currentImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyFilters() {
+            if (!currentImage) return;
+            
+            const brightness = document.getElementById('brightness').value;
+            const contrast = document.getElementById('contrast').value;
+            const saturation = document.getElementById('saturation').value;
+            const blur = document.getElementById('blur').value;
+            const rotate = document.getElementById('rotate').value;
+            
+            document.getElementById('brightnessValue').textContent = brightness;
+            document.getElementById('contrastValue').textContent = contrast;
+            document.getElementById('saturationValue').textContent = saturation;
+            document.getElementById('blurValue').textContent = blur;
+            document.getElementById('rotateValue').textContent = rotate;
+            
+            editedCtx.clearRect(0, 0, editedCanvas.width, editedCanvas.height);
+            editedCtx.save();
+            
+            editedCtx.translate(editedCanvas.width / 2, editedCanvas.height / 2);
+            editedCtx.rotate(rotate * Math.PI / 180);
+            editedCtx.translate(-editedCanvas.width / 2, -editedCanvas.height / 2);
+            
+            editedCtx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) blur(${blur}px)`;
+            editedCtx.drawImage(currentImage, 0, 0, editedCanvas.width, editedCanvas.height);
+            
+            editedCtx.restore();
+        }
+
+        function resetFilters() {
+            document.getElementById('brightness').value = 100;
+            document.getElementById('contrast').value = 100;
+            document.getElementById('saturation').value = 100;
+            document.getElementById('blur').value = 0;
+            document.getElementById('rotate').value = 0;
+            applyFilters();
+            statusMessage.textContent = '😈 Фильтры сброшены';
+        }
+
+        function cropImage() {
+            if (!currentImage) return;
+            
+            const cropSize = Math.min(editedCanvas.width, editedCanvas.height) * 0.8;
+            const x = (editedCanvas.width - cropSize) / 2;
+            const y = (editedCanvas.height - cropSize) / 2;
+            
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = cropSize;
+            tempCanvas.height = cropSize;
+            
+            tempCtx.drawImage(editedCanvas, x, y, cropSize, cropSize, 0, 0, cropSize, cropSize);
+            
+            editedCanvas.width = cropSize;
+            editedCanvas.height = cropSize;
+            editedCtx.drawImage(tempCanvas, 0, 0);
+            
+            statusMessage.textContent = '😈 Изображение обрезано';
+        }
+
+        function resizeImage() {
+            if (!currentImage) return;
+            
+            const newWidth = Math.floor(editedCanvas.width * 0.7);
+            const newHeight = Math.floor(editedCanvas.height * 0.7);
+            
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = newWidth;
+            tempCanvas.height = newHeight;
+            
+            tempCtx.drawImage(editedCanvas, 0, 0, newWidth, newHeight);
+            
+            editedCanvas.width = newWidth;
+            editedCanvas.height = newHeight;
+            editedCtx.drawImage(tempCanvas, 0, 0);
+            
+            statusMessage.textContent = '😈 Размер изображения изменен';
+        }
+
+        function saveImage() {
+            if (!currentImage) return;
+            
+            const link = document.createElement('a');
+            link.download = 'edited-image.png';
+            link.href = editedCanvas.toDataURL();
+            link.click();
+            statusMessage.textContent = '😈 Изображение сохранено';
+        }
+
+        drawBall();
+    </script>
+</body>
+</html>
